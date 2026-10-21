@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">21 Oct 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Jarvis can now switch the lights — and change their colour</h3>
+    <p>A ₹741 Philips WiZ colour bulb in the attic is now part of Jarvis: "attic lights purple", "movie mode" or "lights off" work by text or by voice, and texting just <code>lights</code> brings up a panel of buttons (on, off, dim, warm, cool, a few colours and scenes) that changes the bulb instantly without using the AI at all, so it costs nothing. Jarvis talks to the bulb directly over the home Wi-Fi with the open-source <code>pywizlight</code> library rather than through Philips's cloud, which keeps it fast (about a tenth of a second) and private — the trade-off being that it only works while the computer running Jarvis is at home on the same network. Getting there turned up four snags worth recording. Finding the bulb by "shouting" across the network worked once and then failed twice a minute later, because Wi-Fi often drops those broadcast messages, so Jarvis now remembers each bulb's address and only searches when the bulb stops answering. A library update had quietly changed how a bulb reports its state. The first version of the button panel crashed when a colour was tapped, because it tried to read every button as a brightness number. And minutes after setup the bulb installed a firmware update (<code>1.38.0</code>) that rejects commands from any app the WiZ company hasn't approved — a recent change that has also broken popular home-automation software — fixed by switching the WiZ app's security setting to "Allow all controls"; Jarvis now spells that fix out if the bulb ever refuses again.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">6 Oct 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>Switching a reminder off now really switches it off</h3>
