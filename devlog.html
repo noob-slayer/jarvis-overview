@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">12 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>The dashboard now shows the air quality outside, next to the status light</h3>
+    <p>The top bar of the dashboard now shows the local air quality index (AQI) on India's official scale, coloured by category (green for Good through yellow for Moderate to red for Very Poor). Next to it, in small type, are the two fine-dust readings (PM2.5 and PM10, in micrograms per cubic metre), the monitoring station the numbers come from and the time they were measured. It refreshes every two hours and costs nothing. The numbers come from India's Central Pollution Control Board's live station network through the government open-data portal (<code>data.gov.in</code>), using the station closest to home in Bhandup West, at Khindipada. If that station's readings are missing (CPCB reports a broken sensor as <code>NA</code>), more than three hours old, or cover fewer than three pollutants, Jarvis moves on to the next station nearby (Powai, Mulund West, Ghatkopar). If none of them have usable data, it falls back to the Open-Meteo weather model, labelled "(model)" because it's estimated rather than measured. If even that fails, the dashboard keeps the last good reading and marks it "stale". Two things only showed up by testing against live data. First, the portal's pollutant figures aren't concentrations but scores already converted to the index scale: carbon monoxide read 41, impossible as a concentration but exactly right as a score. So Jarvis takes the AQI as the worst score, the official rule, and converts the dust scores back to micrograms using CPCB's published bands. Second, without a personal key the portal returns only 10 rows at a time in an order that shifts from one request to the next, and one test run silently lost a station's PM2.5 reading. Each nearby station is now refetched on its own so the numbers shown are always complete.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">21 Oct 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Jarvis can now switch the lights — and change their colour</h3>
