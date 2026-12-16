@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">16 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Jarvis moved off the laptop and onto its own always-on computer</h3>
+    <p>Jarvis now runs on a Raspberry Pi 5 (a ₹13,455 credit-card-sized computer with 4 GB of memory), not on the MacBook. The main reason: every time the laptop went to sleep, Jarvis went quiet — no Telegram replies, missed morning briefs. The Pi stays on all day, draws a few watts, uses about 590 MB of its memory, and runs warm but fine (around 50 °C under load with its fan). It boots from a "high endurance" microSD card, the kind made for dashcams that write all day, because ordinary SD cards wear out under Jarvis's constant small database writes. To be gentle on the card, the system log lives in memory, and a nightly 03:30 job makes a safe copy of the database while Jarvis keeps running (SQLite's online backup, checked for corruption, compressed to under 1 MB, 14 nights kept). Code is still written and tested on the Mac; one command (<code>git push pi main</code>) sends it to the Pi and restarts Jarvis there, and the Mac's old setup stays in place as a fallback. Three snags turned up on the way. A wake-word package insisted on a helper library that has no version for the Pi's processor and newer Python, even though Jarvis never uses it, so it is now installed without it. The standard AI library (<code>torch</code>) tried to download several gigabytes of NVIDIA graphics-card software the Pi has no use for, so the slim CPU-only version is used instead. And the newest version of that library (2.16) refused to open the voice-recognition model's older file format, so it is pinned to 2.13, the same version as the Mac. One thing deliberately didn't come along: the light sync that matches the bulb to what's on the laptop screen needs the laptop's screen, so it can't run from the Pi.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">12 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>The dashboard now shows the air quality outside, next to the status light</h3>
