@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">16 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>"Fan to max" on the purifier now actually speeds up the fan</h3>
+    <p>The first version of the purifier control asked for a new mode and a new fan speed in a single message. The purifier said "OK" to both, but kept running in auto mode at about 425 revolutions per minute. The earlier test only checked the settings the purifier reported back, not whether the motor changed. Measuring the motor speed (which the purifier reports, <code>siid 9 / piid 1</code>) showed the problem: sent separately, the commands work. Jarvis now sends the mode first and the speed second. Measured afterwards: fan level 14 runs at about 1,980 rpm, level 4 at 860, sleep mode at 550, and auto, with clean air, at about 400.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">16 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>The air purifier switches itself on when the air turns bad</h3>
     <p>Every 10 minutes Jarvis checks the purifier. It costs nothing, because no AI is involved. If the purifier is off and the outdoor air index has reached "Poor" (151 or more on the Indian scale) or the room's own reading has climbed past 60 µg/m³ of fine dust (PM2.5), Jarvis switches it on: in auto mode during the day, or in the quiet sleep mode between 11 pm and 7 am. It then sends one Telegram message saying why. The outdoor reading is the main trigger because the room reading may pause while the purifier is off. In a test it stayed at exactly 19 for two minutes with the purifier switched off, which could also just have been a still room. If you switch the purifier off yourself, Jarvis notices and leaves it off for three hours. Jarvis never switches it off, since in auto mode the purifier idles quietly when the air is clean. You also get one message when the filter drops to 10%. The thresholds can be changed in the settings file (an optional <code>purifier:</code> block in <code>profile.yaml</code>). Before going live, the rules were checked against 11 scenarios: clean air, bad air by day and by night, already on, switched off by hand and the three-hour hold running out, and the filter alert firing once and re-arming after a new filter.</p>
