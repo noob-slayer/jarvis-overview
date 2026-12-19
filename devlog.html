@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">19 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Weigh-ins on the Raspberry Pi were being lost; now they're saved</h3>
+    <p>After Jarvis moved to the Raspberry Pi, the smart scale kept connecting over Bluetooth, but no weigh-in was ever saved. On the Pi's Bluetooth system (<code>BlueZ</code>), the scale often cuts the connection a second or two after the weight settles, and the Bluetooth library reports that as an error (<code>EOFError</code>). Jarvis treated it as a failed session and threw away a weight it had already read: on 19 Dec it read 84.35 kg and saved nothing. Now a weight that has settled is saved even if the connection drops afterwards. The body-composition reading (impedance) is also picked up from any later message, not only the first one, because on the Pi it arrives a moment after the weight. Checked with a simulated scale; the next real weigh-in is the live test.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">16 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>"Fan to max" on the purifier now actually speeds up the fan</h3>
