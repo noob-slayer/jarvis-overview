@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">21 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
+    <h3>Jarvis can hear and see on the Raspberry Pi, and its voice no longer comes out jumbled</h3>
+    <p>A camera (Raspberry Pi Camera Module 3, Sony <code>IMX708</code> sensor) and a two-microphone USB board (Seeed ReSpeaker Lite, with an <code>XMOS XU316</code> chip that filters out noise) are now connected to the Pi, so the always-on "hey Jarvis" listener is running there again. Replies play on a Bluetooth speaker for now. The first test sounded jumbled. The Pi has one small chip for both Wi-Fi and Bluetooth, and Jarvis was using it non-stop to look for the smart scale (Bluetooth scanning) while also streaming speech. A side-by-side test confirmed it: jumbled with scanning on, clean with it off. Jarvis now stops scanning for the scale just before it speaks (<code>on_before_play</code> hook in <code>utils/audio.py</code>) and starts again half a second after it finishes. A weigh-in during speech still gets caught, because the scale keeps announcing itself for a while.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">19 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>Weigh-ins on the Raspberry Pi were being lost; now they're saved</h3>
