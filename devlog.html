@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">21 Dec 2026</div>
+    <div class="entry-tags"><span class="tag sec">Security</span><span class="tag fix">Fix</span></div>
+    <h3>A better voiceprint: Jarvis stops ignoring its owner and still ignores YouTube</h3>
+    <p>Jarvis checks that "hey Jarvis" was said by its owner before answering. The old voice-matching model (<code>resemblyzer</code>) did that badly. With the threshold set low, a YouTube Short woke Jarvis. With it raised to 0.70, the owner was rejected whenever there was background noise: all four wake-ups on the evening of 21 Dec, with a loud fan running. It is replaced by NVIDIA's <code>TitaNet-small</code> speaker model, which runs on the Pi through <code>sherpa-onnx</code>, and nothing leaves the house. It scores only the last 1.5 seconds of audio, where the phrase is, and accepts at 0.30 on its own scale. On recorded clips it accepted all of the owner's held-out samples and the attempts that had been wrongly rejected, and it scored the YouTube clip that got in at 0.16. The voice profile is built from 55 recordings, 10 of them made with the fan on. It also learns from use, like Siri: a wake that matches clearly (at least 0.10 above the threshold) is added to the profile, up to 40 samples, so a borderline stranger can't teach it. The old model stays as a fallback if the new one fails to load (<code>core/speaker_verify.py</code>).</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">21 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>"Turn on the light" failed about half the time; Jarvis now tries again</h3>
     <p>Light commands kept failing with "the bulb timed out". The logs showed the same thing every time: the bulb didn't answer within the first few seconds, Jarvis searched the network, and found it right where it should be, at the same address. The code only tried again if the bulb had <em>moved</em> to a new address (which happens when the router hands out a new one), so in this case it simply gave up. Now Jarvis always sends the command once more after the search (<code>_call</code> in <code>integrations/wiz.py</code>). Each attempt also waits 6 seconds instead of 4, so the bulb library gets to resend four times rather than three (<code>pywizlight</code> resends at 0, 0.75, 2.25 and 5.25 s). The bulb usually answers in under half a second; the occasional silent spell is probably Wi-Fi power saving on the bulb, or the Pi's shared Wi-Fi/Bluetooth chip being busy. Each retry is now logged with how long it took, so the cause can be pinned down.</p>
