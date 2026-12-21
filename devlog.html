@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">21 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>"Turn on the light" failed about half the time; Jarvis now tries again</h3>
+    <p>Light commands kept failing with "the bulb timed out". The logs showed the same thing every time: the bulb didn't answer within the first few seconds, Jarvis searched the network, and found it right where it should be, at the same address. The code only tried again if the bulb had <em>moved</em> to a new address (which happens when the router hands out a new one), so in this case it simply gave up. Now Jarvis always sends the command once more after the search (<code>_call</code> in <code>integrations/wiz.py</code>). Each attempt also waits 6 seconds instead of 4, so the bulb library gets to resend four times rather than three (<code>pywizlight</code> resends at 0, 0.75, 2.25 and 5.25 s). The bulb usually answers in under half a second; the occasional silent spell is probably Wi-Fi power saving on the bulb, or the Pi's shared Wi-Fi/Bluetooth chip being busy. Each retry is now logged with how long it took, so the cause can be pinned down.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">21 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
     <h3>Jarvis can hear and see on the Raspberry Pi, and its voice no longer comes out jumbled</h3>
     <p>A camera (Raspberry Pi Camera Module 3, Sony <code>IMX708</code> sensor) and a two-microphone USB board (Seeed ReSpeaker Lite, with an <code>XMOS XU316</code> chip that filters out noise) are now connected to the Pi, so the always-on "hey Jarvis" listener is running there again. Replies play on a Bluetooth speaker for now. The first test sounded jumbled. The Pi has one small chip for both Wi-Fi and Bluetooth, and Jarvis was using it non-stop to look for the smart scale (Bluetooth scanning) while also streaming speech. A side-by-side test confirmed it: jumbled with scanning on, clean with it off. Jarvis now stops scanning for the scale just before it speaks (<code>on_before_play</code> hook in <code>utils/audio.py</code>) and starts again half a second after it finishes. A weigh-in during speech still gets caught, because the scale keeps announcing itself for a while.</p>
