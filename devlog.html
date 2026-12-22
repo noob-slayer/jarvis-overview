@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span><span class="tag new">New</span></div>
+    <h3>Jarvis stops apologising for things it got right, remembers more, and handles light commands instantly</h3>
+    <p>After the move to Claude Sonnet 5.5, replies kept ending with "I need to correct my last message", and most of those corrections were themselves wrong. There were two causes. First, Jarvis remembered only the last 4 stored messages, and a single command that uses a tool fills all 4, so it saw its own earlier claims without the conversation behind them. Second, each message loads only the tools for that topic, so Jarvis would conclude it "can't control the purifier" whenever the purifier tools weren't loaded. Sonnet 5.5, trained to own its mistakes, then "fixed" replies that were fine. Now Jarvis keeps the last 3 full exchanges (<code>HISTORY_EXCHANGES</code> in <code>core/agent.py</code>), always knows its complete list of abilities, follows a firm rule against reopening earlier replies, and no longer reads back old correction paragraphs. Simple commands like "lights off", "dim it to 20" or "purifier sleep mode" now skip the AI and run directly (<code>core/fast_path.py</code>): instant, and free. There is also a new evaluation kit (<code>evals/</code>) that replays real past messages through Jarvis with every action faked, so nothing actually happens, and has another Claude model grade the replies. On the 77 messages since the upgrade, the grade went from 3.3 to 3.7 out of 5. Unprompted corrections fell from 30% to 0%, false claims from 17% to 10%, and replies that were short enough rose from 55% to 82%. The median reply takes 3.6 seconds, and each message costs less (about $0.015). The whole check cost $1.28, with a hard spending cap built into the eval tools.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">21 Dec 2026</div>
     <div class="entry-tags"><span class="tag sec">Security</span><span class="tag fix">Fix</span></div>
     <h3>A better voiceprint: Jarvis stops ignoring its owner and still ignores YouTube</h3>
