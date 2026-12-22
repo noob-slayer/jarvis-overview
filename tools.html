@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S — Tool Index</title>
-<meta name="description" content="All 71 tools available to J.A.R.V.I.S, grouped by domain, with what each one does.">
+<meta name="description" content="All 86 tools available to J.A.R.V.I.S, grouped by domain, with what each one does.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,8 +62,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
     <h1>Everything it can call, in one place.</h1>
     <p>Every action J.A.R.V.I.S can take — logging, querying, coaching, reminding — is a discrete tool the model picks from. This is the full list.</p>
     <div class="top-stats">
-      <div class="tstat"><div class="n">71</div><div class="l">Tools</div></div>
-      <div class="tstat"><div class="n">24</div><div class="l">Domains</div></div>
+      <div class="tstat"><div class="n">86</div><div class="l">Tools</div></div>
+      <div class="tstat"><div class="n">27</div><div class="l">Domains</div></div>
       <div class="tstat"><div class="n">2</div><div class="l">Models routing them</div></div>
     </div>
   </div>
@@ -135,11 +135,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   </div>
 
   <div class="domain">
-    <div class="domain-head"><h2>Fitness</h2><span class="count">4</span></div>
+    <div class="domain-head"><h2>Fitness</h2><span class="count">6</span></div>
     <div class="tool-row"><code class="tool-name">get_garmin_summary</code><p class="tool-desc">Gets a day's Garmin summary — sleep, HRV, body battery, steps, resting HR, stress, training readiness.</p></div>
     <div class="tool-row"><code class="tool-name">get_recent_workouts</code><p class="tool-desc">Fetches recent Garmin activities and workouts.</p></div>
     <div class="tool-row"><code class="tool-name">suggest_workout</code><p class="tool-desc">Pulls recovery metrics for the model to synthesize a workout recommendation.</p></div>
     <div class="tool-row"><code class="tool-name">analyze_health_patterns</code><p class="tool-desc">Analyzes 30 days of sleep, habits, mood and energy to surface correlations.</p></div>
+    <div class="tool-row"><code class="tool-name">query_day_tags</code><p class="tool-desc">Lists rough nights (from the watch) and the causes tapped for them — late night, alcohol, stress, screens…</p></div>
+    <div class="tool-row"><code class="tool-name">query_weight</code><p class="tool-desc">Weight and body-composition history — rows come in automatically from the smart scale.</p></div>
   </div>
 
   <div class="domain">
@@ -160,9 +162,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="domain">
     <div class="domain-head"><h2>External</h2><span class="count">5</span></div>
     <div class="tool-row"><code class="tool-name">get_weather</code><p class="tool-desc">Gets current weather and today's forecast for a location.</p></div>
-    <div class="tool-row"><code class="tool-name">news_digest</code><p class="tool-desc">Fetches a concise news digest on one or more topics via web search.</p></div>
+    <div class="tool-row"><code class="tool-name">news_digest</code><p class="tool-desc">India / World / AI / Sports headlines — three one-line summaries each, with a link to the actual article (checked to be recent). Also sent every morning at 08:00.</p></div>
+    <div class="tool-row"><code class="tool-name">web_search</code><p class="tool-desc">Answers questions that need the live web — prices, opening hours, results — with up to three searches and sources.</p></div>
     <div class="tool-row"><code class="tool-name">get_literature_quote</code><p class="tool-desc">Returns a random public-domain literature quote; also used by the morning brief.</p></div>
-    <div class="tool-row"><code class="tool-name">dinner_roulette</code><p class="tool-desc">Picks a random episode for dinner viewing.</p></div>
     <div class="tool-row"><code class="tool-name">food_roulette</code><p class="tool-desc">Recommends a real restaurant or cafe from live Google Places data — Claude weighs rating, price, cuisine fit, and open status rather than picking at random.</p></div>
   </div>
 
@@ -218,7 +220,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="domain">
     <div class="domain-head"><h2>Voice</h2><span class="count">4</span></div>
-    <div class="tool-row"><code class="tool-name">start_voice_session</code><p class="tool-desc">Activates the local Mac mic for a continuous voice conversation.</p></div>
+    <div class="tool-row"><code class="tool-name">start_voice_session</code><p class="tool-desc">Opens the room microphone for a continuous spoken conversation.</p></div>
     <div class="tool-row"><code class="tool-name">stop_voice_session</code><p class="tool-desc">Stops the active voice session and deactivates the mic.</p></div>
     <div class="tool-row"><code class="tool-name">voice_status</code><p class="tool-desc">Checks whether a voice session is currently active.</p></div>
     <div class="tool-row"><code class="tool-name">enroll_voice</code><p class="tool-desc">Records a few repetitions of the wake phrase and saves a local voice-embedding profile, so the always-on listener can verify it's actually you before starting a session.</p></div>
@@ -238,6 +240,31 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="domain">
     <div class="domain-head"><h2>Flights</h2><span class="count">1</span></div>
     <div class="tool-row"><code class="tool-name">query_flights</code><p class="tool-desc">Live aircraft tracking via OpenSky — "what's flying over X", "any planes near me right now." Real-time positions, not schedules or booking.</p></div>
+  </div>
+
+  <div class="domain">
+    <div class="domain-head"><h2>Home</h2><span class="count">8</span></div>
+    <div class="tool-row"><code class="tool-name">set_lights</code><p class="tool-desc">Lights on/off, colour, warm/cool white, brightness or a scene — per room, straight over the home Wi-Fi.</p></div>
+    <div class="tool-row"><code class="tool-name">lights_status</code><p class="tool-desc">What every bulb is doing right now.</p></div>
+    <div class="tool-row"><code class="tool-name">set_purifier</code><p class="tool-desc">Air purifier power, auto/sleep/manual mode, fan speed, screen, child lock, beeps — over the local network.</p></div>
+    <div class="tool-row"><code class="tool-name">purifier_status</code><p class="tool-desc">Room PM2.5, humidity, temperature, filter life and current mode.</p></div>
+    <div class="tool-row"><code class="tool-name">run_protocol</code><p class="tool-desc">Named one-line scenes: house party, focus, movie, lights out ("good night" fades the lights and reads tomorrow's first event).</p></div>
+    <div class="tool-row"><code class="tool-name">set_sunrise</code><p class="tool-desc">Wake-up light: bulbs fade from candle-orange to daylight over the 20 minutes before a set time.</p></div>
+    <div class="tool-row"><code class="tool-name">set_away</code><p class="tool-desc">"Going out" switches every light and the purifier off; "I'm home" brings the purifier back.</p></div>
+    <div class="tool-row"><code class="tool-name">show_on_hud</code><p class="tool-desc">Puts a panel full-screen on the dashboard — body hologram, budget chart, evals, brain visualizer.</p></div>
+  </div>
+
+  <div class="domain">
+    <div class="domain-head"><h2>Watches</h2><span class="count">3</span></div>
+    <div class="tool-row"><code class="tool-name">add_watch</code><p class="tool-desc">A standing yes/no question checked quietly every few hours ("tell me when tickets go on sale") — messages only when the answer is yes.</p></div>
+    <div class="tool-row"><code class="tool-name">list_watches</code><p class="tool-desc">Active watches and what each last found.</p></div>
+    <div class="tool-row"><code class="tool-name">cancel_watch</code><p class="tool-desc">Stops a watch.</p></div>
+  </div>
+
+  <div class="domain">
+    <div class="domain-head"><h2>Daily checklist</h2><span class="count">2</span></div>
+    <div class="tool-row"><code class="tool-name">update_daily_checklist</code><p class="tool-desc">Corrects the one-tap daily habit checklist from chat — "yesterday: water yes".</p></div>
+    <div class="tool-row"><code class="tool-name">query_daily_checklist</code><p class="tool-desc">Checklist results and weekly completion per habit.</p></div>
   </div>
 
   <div class="domain">

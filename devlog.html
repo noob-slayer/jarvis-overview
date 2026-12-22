@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Flight search works again, now with Google Flights prices</h3>
+    <p>Flight searches had quietly failed since October, and Jarvis kept answering "try again shortly", which hid the reason. The flight-price service it used (FlightAPI.io) had only given a one-time batch of free credits, roughly 24, and twelve lookups used them up; every request was being refused with a "quota reached" error. Searches now go to Google Flights through SerpApi, whose free plan allows 250 searches a month and renews each month (<code>integrations/serpapi_flights.py</code>). Ranking stays the same: your time window first, then nonstop, then price, checked against your calendar. If a limit is ever hit again, Jarvis now says exactly that instead of suggesting a retry. Separately, the speaking voice can now be given a style, for example a calm, dry English butler, using a stock voice and a style instruction (<code>gpt-4o-mini-tts</code>) rather than a copy of any real actor's voice.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Protocols, lights that signal, "show me" on the dashboard, a sunrise alarm and a weekly poster</h3>
     <p>Six small features meant to make Jarvis feel more like the film version. <b>Strangers</b>: if someone other than the owner says "hey Jarvis", it now answers out loud ("Nice try. I only take orders from Siddharth.") instead of staying silent. The line is recorded once and reused, and it plays at most once a minute so a TV can't set it off on a loop. <b>Protocols</b>: "house party protocol", "focus protocol", "movie protocol" and "good night" each set the lights and the air purifier in one go, instantly and without the AI (<code>tools/protocols.py</code>). "Good night" dims the lights over about 30 seconds and says how long you slept last night and what's first on tomorrow's calendar. <b>Light signals</b>: instead of a Telegram message, the bulbs flash a colour twice and then go back exactly as they were: amber when outdoor air turns Poor (Indian AQI 201+), blue when rain is expected within the hour, warm white about 5 minutes before a calendar event, green when a watch comes true. This never happens at night (23:00–07:00), while you're out, or when the lights are already off. <b>"Show me"</b>: "show me my body" or "show my spending" opens the body hologram or this month's budget chart full-screen on the dashboard for 90 seconds. <b>Sunrise</b>: "wake me with light at 6:30 on weekdays" fades the bulbs from candle-orange to daylight over the 20 minutes before that time. <b>Weekly poster</b>: after the Sunday digest, one image with the week's km run, weight change, spending, calories, sleep score and most-used command (drawn on the Pi with the Pillow image library). Everything here costs ₹0 to run.</p>
@@ -87,6 +94,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag doc">Cleanup</span></div>
+    <h3>Retired the Pomodoro timer and dinner roulette</h3>
+    <p>A look at eight months of use showed the Pomodoro focus timer had been used 5 times and the "dinner roulette" episode picker never, outside an evening reminder that was already switched off. Both were removed, which leaves Jarvis with fewer tools to choose between on every message. The record of past focus sessions is kept, and both can be restored from the project history if they're ever missed.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>A daily news digest with real links: India, World, AI and Sports</h3>
     <p>At 8:00 every morning, or whenever asked ("news", "news ai", <code>/news</code>, or a normal question in chat), Jarvis sends three one-line stories for each of India, World, AI and Sports, each linked to its article. Each section is a separate Claude Haiku 5.5 web search, and all four run at the same time, so a digest takes about 7 seconds and costs roughly 5–10 US cents. Left alone, the search returned mostly Wikipedia and live-score pages, so each section now searches only a list of news sites. Many large outlets (Reuters, BBC, The Hindu, NDTV and others) block Anthropic's search crawler and can't be on that list; if another site starts blocking it, Jarvis drops that site and retries. Links are checked, not trusted: a story is kept only if its link came from the search results, points to an article rather than a section front page, and is no more than 3 days old (<code>tools/news.py</code>). Headlines moved out of the 7:00 morning brief into this 8:00 message.</p>
@@ -101,9 +115,30 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Scheduled messages no longer get cut off or lost</h3>
+    <p>The Sunday marathon plan on 20 Dec stopped mid-word ("2. Rebuild a"). The newer Claude Haiku 5.5 model counts about 30% more tokens for the same text, so the length limit set for the older model was now too short; the coach's limits were doubled (<code>2048</code> weekly, <code>1024</code> daily) and Jarvis now logs a warning whenever a reply hits its limit. Scheduled messages that failed to send because of a brief connection drop are now retried after 5 seconds, 30 seconds and 2 minutes instead of being lost, and anything longer than Telegram's 4,096-character limit is split into parts rather than rejected.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>"Light" now means the room's bulbs, checked by the new test kit</h3>
+    <p>A request like "purifier in day mode and light" switched on the purifier's display light instead of the ceiling bulb. Jarvis now treats "light" as the room's bulbs unless the purifier's screen is named. The test kit that replays real past messages also got hard spending caps in US dollars, so a test run can never cost more than set. On 77 messages since the switch to Claude Sonnet 5.5 (total test cost $1.28), the grader's average score went from 3.27 to 3.70 out of 5 and unprompted "corrections" of right answers fell from 30% to 0%. Typical reply time: 3.6 seconds, about $0.015 per message.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span><span class="tag new">New</span></div>
     <h3>Jarvis stops apologising for things it got right, remembers more, and handles light commands instantly</h3>
     <p>After the move to Claude Sonnet 5.5, replies kept ending with "I need to correct my last message", and most of those corrections were themselves wrong. There were two causes. First, Jarvis remembered only the last 4 stored messages, and a single command that uses a tool fills all 4, so it saw its own earlier claims without the conversation behind them. Second, each message loads only the tools for that topic, so Jarvis would conclude it "can't control the purifier" whenever the purifier tools weren't loaded. Sonnet 5.5, trained to own its mistakes, then "fixed" replies that were fine. Now Jarvis keeps the last 3 full exchanges (<code>HISTORY_EXCHANGES</code> in <code>core/agent.py</code>), always knows its complete list of abilities, follows a firm rule against reopening earlier replies, and no longer reads back old correction paragraphs. Simple commands like "lights off", "dim it to 20" or "purifier sleep mode" now skip the AI and run directly (<code>core/fast_path.py</code>): instant, and free. There is also a new evaluation kit (<code>evals/</code>) that replays real past messages through Jarvis with every action faked, so nothing actually happens, and has another Claude model grade the replies. On the 77 messages since the upgrade, the grade went from 3.3 to 3.7 out of 5. Unprompted corrections fell from 30% to 0%, false claims from 17% to 10%, and replies that were short enough rose from 55% to 82%. The median reply takes 3.6 seconds, and each message costs less (about $0.015). The whole check cost $1.28, with a hard spending cap built into the eval tools.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">22 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Saying "sleep" in a sentence no longer ends a voice conversation</h3>
+    <p>"Put the purifier to sleep at night" ended the voice session, because the sentence contained "sleep", one of the words that means "stop listening". Stop words now only count when they are the whole sentence, give or take filler such as "ok Jarvis, stop please".</p>
   </div>
 
   <div class="entry">
@@ -118,6 +153,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>"Turn on the light" failed about half the time; Jarvis now tries again</h3>
     <p>Light commands kept failing with "the bulb timed out". The logs showed the same thing every time: the bulb didn't answer within the first few seconds, Jarvis searched the network, and found it right where it should be, at the same address. The code only tried again if the bulb had <em>moved</em> to a new address (which happens when the router hands out a new one), so in this case it simply gave up. Now Jarvis always sends the command once more after the search (<code>_call</code> in <code>integrations/wiz.py</code>). Each attempt also waits 6 seconds instead of 4, so the bulb library gets to resend four times rather than three (<code>pywizlight</code> resends at 0, 0.75, 2.25 and 5.25 s). The bulb usually answers in under half a second; the occasional silent spell is probably Wi-Fi power saving on the bulb, or the Pi's shared Wi-Fi/Bluetooth chip being busy. Each retry is now logged with how long it took, so the cause can be pinned down.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">21 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Groundwork for a wake word trained on its owner's own voice</h3>
+    <p>The stock "hey Jarvis" detector (from the openWakeWord project) misses some real attempts and sometimes fires on TV audio. Three pieces are now in place to train a personal one. A guided recording script beeps through the speaker and records short "hey Jarvis" clips. A generator makes thousands of synthetic examples in hundreds of computer voices, including Indian English, plus near-misses that sound similar. A trainer builds a small detector from all of that and scores it against the stock one. The new detector first runs in a "shadow" trial: it listens alongside the current one and only logs what it would have done, never triggering anything, so the switch can be decided on real evidence from the room. All recordings stay on the device and are never uploaded or committed to the project.</p>
   </div>
 
   <div class="entry">
@@ -194,7 +236,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
     <div class="entry-date">12 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>The dashboard now shows the air quality outside, next to the status light</h3>
-    <p>The top bar of the dashboard now shows the local air quality index (AQI) on India's official scale, coloured by category (green for Good through yellow for Moderate to red for Very Poor). Next to it, in small type, are the two fine-dust readings (PM2.5 and PM10, in micrograms per cubic metre), the monitoring station the numbers come from and the time they were measured. It refreshes every two hours and costs nothing. The numbers come from India's Central Pollution Control Board's live station network through the government open-data portal (<code>data.gov.in</code>), using the station closest to home in Bhandup West, at Khindipada. If that station's readings are missing (CPCB reports a broken sensor as <code>NA</code>), more than three hours old, or cover fewer than three pollutants, Jarvis moves on to the next station nearby (Powai, Mulund West, Ghatkopar). If none of them have usable data, it falls back to the Open-Meteo weather model, labelled "(model)" because it's estimated rather than measured. If even that fails, the dashboard keeps the last good reading and marks it "stale". Two things only showed up by testing against live data. First, the portal's pollutant figures aren't concentrations but scores already converted to the index scale: carbon monoxide read 41, impossible as a concentration but exactly right as a score. So Jarvis takes the AQI as the worst score, the official rule, and converts the dust scores back to micrograms using CPCB's published bands. Second, without a personal key the portal returns only 10 rows at a time in an order that shifts from one request to the next, and one test run silently lost a station's PM2.5 reading. Each nearby station is now refetched on its own so the numbers shown are always complete.</p>
+    <p>The top bar of the dashboard now shows the local air quality index (AQI) on India's official scale, coloured by category (green for Good through yellow for Moderate to red for Very Poor). Next to it, in small type, are the two fine-dust readings (PM2.5 and PM10, in micrograms per cubic metre), the monitoring station the numbers come from and the time they were measured. It refreshes every two hours and costs nothing. The numbers come from India's Central Pollution Control Board's live station network through the government open-data portal (<code>data.gov.in</code>), using the monitoring station closest to home. If that station's readings are missing (CPCB reports a broken sensor as <code>NA</code>), more than three hours old, or cover fewer than three pollutants, Jarvis moves on to the next-nearest station. If none of them have usable data, it falls back to the Open-Meteo weather model, labelled "(model)" because it's estimated rather than measured. If even that fails, the dashboard keeps the last good reading and marks it "stale". Two things only showed up by testing against live data. First, the portal's pollutant figures aren't concentrations but scores already converted to the index scale: carbon monoxide read 41, impossible as a concentration but exactly right as a score. So Jarvis takes the AQI as the worst score, the official rule, and converts the dust scores back to micrograms using CPCB's published bands. Second, without a personal key the portal returns only 10 rows at a time in an order that shifts from one request to the next, and one test run silently lost a station's PM2.5 reading. Each nearby station is now refetched on its own so the numbers shown are always complete.</p>
   </div>
 
   <div class="entry">
