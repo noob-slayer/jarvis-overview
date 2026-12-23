@@ -66,6 +66,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">23 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>The bathroom scale no longer needs a Bluetooth connection</h3>
+    <p>More retries (see below) didn't cure the lost weigh-ins. Better logging showed why: the Raspberry Pi's connection to the scale kept dropping about 0.3 seconds after it formed, around 30 times in one weigh-in, even with a strong signal. But the scale also announces its readings openly in the short Bluetooth broadcasts it sends several times a second, and the Pi hears those fine. So Jarvis now just listens and never connects (<code>integrations/scale.py</code>); one received broadcast is enough for a reading. The first version failed because it looked for the wrong maker ID in the broadcast (<code>0xFF64</code> from old notes; the scale really sends <code>0xFF38</code>). With that corrected, the next real weigh-in saved with weight and body composition. Heart rate, which the scale works out some 12 seconds later, hasn't been seen in a broadcast on the Pi yet.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-date">23 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Jarvis now gets a report card every month</h3>
     <p>Until now Jarvis's replies were only tested when someone remembered to run the test kit. Now the Raspberry Pi does it by itself on the 1st of every month at 4 am (<code>scripts/monthly_eval.py</code>, run by a <code>systemd</code> timer). It picks 40 of the previous month's real replies, always including every one marked 👎, and has Claude Opus 5.5 grade them against a fixed checklist: did it do the right thing, use what was said earlier, avoid claiming anything false, keep it short? Then it asks today's Jarvis each 👎 message again, with every action faked so nothing actually happens, to see whether those problems are fixed. One Telegram message reports the grade next to last month's. Grading costs about $0.014 per reply, and hard spending caps stop the whole check at $1.40. A correction too: the 22 Dec test run described below was graded by the cheaper Claude Haiku 5.5, not Opus.</p>
