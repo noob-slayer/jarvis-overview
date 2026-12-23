@@ -65,6 +65,13 @@ h2.title{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:800;letter-spacing:-.
 .statement{font-size:clamp(1.55rem,3.1vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.2;max-width:1080px;}
 .statement .dim{color:var(--mute2);}
 .statement .hi{color:var(--cyan-d);}
+.ev-table{width:100%;max-width:760px;margin-top:42px;border-collapse:collapse;font-size:.95rem;}
+.ev-table th{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:right;padding:0 0 10px 16px;border-bottom:2px solid var(--ink);}
+.ev-table th:first-child{text-align:left;padding-left:0;}
+.ev-table td{padding:11px 0 11px 16px;border-bottom:1px solid var(--line);text-align:right;font-family:'JetBrains Mono',monospace;color:var(--mute);}
+.ev-table td:first-child{text-align:left;padding-left:0;font-family:inherit;color:var(--ink);}
+.ev-table td.after{color:var(--cyan-d);font-weight:700;}
+.ev-note{font-size:.85rem;color:var(--mute);margin-top:14px;max-width:760px;}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;}
 .three .item{padding-top:15px;border-top:2px solid var(--ink);}
 .three.soft .item{border-top-color:var(--cyan);}
@@ -273,6 +280,7 @@ h2.title{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:800;letter-spacing:-.
     <li><a href="#privacy">Privacy</a></li>
     <li><a href="#cockpit">Cockpit</a></li>
     <li><a href="#room">Room</a></li>
+    <li><a href="#evals">Evals</a></li>
     <li><a href="#tech">Tech</a></li>
     <li><a href="tools.html">Tools</a></li>
     <li><a href="devlog.html" class="nav-devlog"><span class="nav-dot"></span>Dev log</a></li>
@@ -593,9 +601,40 @@ h2.title{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:800;letter-spacing:-.
     </div>
   </div>
 </section>
+<!-- ══════════ EVALS ══════════ -->
+<section class="slide" id="evals">
+  <span class="sec-num">08</span>
+  <div class="wrap reveal">
+    <div class="kicker">How it's checked</div>
+    <h2 class="title">Graded on its own<br>real conversations.</h2>
+    <p class="lead">Before a change to its brain ships, Jarvis is tested against real past messages, so nobody has to judge it on vibes.</p>
+    <div class="three soft">
+      <div class="item"><h3>Real messages, not made-up tests</h3><p>147 messages from Jarvis's own chat history, each with the conversation that came before it. They stay on the home machine and are never published.</p></div>
+      <div class="item"><h3>Replayed with nothing real happening</h3><p>Every action is faked during a replay: no expense gets logged, no light switches. Each run has a hard spending cap of about $1–2.</p></div>
+      <div class="item"><h3>Graded by a stronger model</h3><p>Claude Opus 5.5 scores every reply against a fixed rubric. Did it do the right thing? Did it remember what came before? Did it claim something false? Was it short, and did it sound right?</p></div>
+      <div class="item"><h3>Your 👎 becomes a test</h3><p>React 👎 to any reply in Telegram and it's saved with your note. Flagged replies become the next round of test cases.</p></div>
+      <div class="item"><h3>Every reply leaves a trace</h3><p>Each turn records which tools ran, how long it took, what it cost and which version of the instructions produced it.</p></div>
+      <div class="item"><h3>A live report card</h3><p>An evals page on the dashboard shows speed, cost and 👍/👎 for the last 7 and 30 days, the flagged replies, and the weakest answers from the latest test run.</p></div>
+    </div>
+    <table class="ev-table">
+      <thead><tr><th>The fix of 22 Dec 2026, on 77 real messages</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Overall grade (out of 5)</td><td>3.27</td><td class="after">3.70</td></tr>
+        <tr><td>"Corrected" a reply that was already right</td><td>30%</td><td class="after">0%</td></tr>
+        <tr><td>Claimed something false</td><td>17%</td><td class="after">10%</td></tr>
+        <tr><td>Remembered the context</td><td>84%</td><td class="after">91%</td></tr>
+        <tr><td>Short enough</td><td>55%</td><td class="after">82%</td></tr>
+        <tr><td>Right tone</td><td>78%</td><td class="after">92%</td></tr>
+        <tr><td>Instant, skipping the AI entirely</td><td>0%</td><td class="after">25%</td></tr>
+      </tbody>
+    </table>
+    <p class="ev-note">Median reply 3.6 s · about $0.015 a message · the whole test run cost $1.28.</p>
+  </div>
+</section>
+
 <!-- ══════════ UNDER THE HOOD ══════════ -->
 <section class="hood" id="tech">
-  <span class="sec-num">08</span>
+  <span class="sec-num">09</span>
   <div class="wrap reveal">
     <div class="kicker">Under the hood</div>
     <h2 class="title">Simple to talk to.<br>Carefully built underneath.</h2>
@@ -614,7 +653,7 @@ h2.title{font-size:clamp(1.9rem,3.6vw,2.85rem);font-weight:800;letter-spacing:-.
 
 <!-- ══════════ WHERE IT'S HEADED ══════════ -->
 <section class="slide" id="headed">
-  <span class="sec-num">09</span>
+  <span class="sec-num">10</span>
   <div class="wrap reveal">
     <div class="kicker">Where it's headed</div>
     <h2 class="title">From logging your life<br>to shaping it.</h2>
