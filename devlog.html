@@ -66,6 +66,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">23 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Jarvis now gets a report card every month</h3>
+    <p>Until now Jarvis's replies were only tested when someone remembered to run the test kit. Now the Raspberry Pi does it by itself on the 1st of every month at 4 am (<code>scripts/monthly_eval.py</code>, run by a <code>systemd</code> timer). It picks 40 of the previous month's real replies, always including every one marked 👎, and has Claude Opus 5.5 grade them against a fixed checklist: did it do the right thing, use what was said earlier, avoid claiming anything false, keep it short? Then it asks today's Jarvis each 👎 message again, with every action faked so nothing actually happens, to see whether those problems are fixed. One Telegram message reports the grade next to last month's. Grading costs about $0.014 per reply, and hard spending caps stop the whole check at $1.40. A correction too: the 22 Dec test run described below was graded by the cheaper Claude Haiku 5.5, not Opus.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-date">23 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>Weigh-ins on the Pi get several tries instead of one</h3>
     <p>Since the move to the Raspberry Pi, 5 of the last 7 weigh-ins were never saved. When the bathroom scale wakes up, Jarvis connects to it over Bluetooth, and on the Pi that first connection often stalls or drops before the weight settles. Jarvis gave it a single 20-second try, then paused for 30 seconds, by which time the scale had gone back to sleep. Now each try is 10 seconds and it retries straight away, up to four times, while the scale is still awake (<code>integrations/scale.py</code>). Also: when the light bulb can't be found on the network at all, which usually means it's switched off at the wall, Jarvis now says so in plain words instead of "TimeoutError".</p>
