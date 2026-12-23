@@ -65,6 +65,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">23 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Weigh-ins on the Pi get several tries instead of one</h3>
+    <p>Since the move to the Raspberry Pi, 5 of the last 7 weigh-ins were never saved. When the bathroom scale wakes up, Jarvis connects to it over Bluetooth, and on the Pi that first connection often stalls or drops before the weight settles. Jarvis gave it a single 20-second try, then paused for 30 seconds, by which time the scale had gone back to sleep. Now each try is 10 seconds and it retries straight away, up to four times, while the scale is still awake (<code>integrations/scale.py</code>). Also: when the light bulb can't be found on the network at all, which usually means it's switched off at the wall, Jarvis now says so in plain words instead of "TimeoutError".</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">22 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>Flight search works again, now with Google Flights prices</h3>
