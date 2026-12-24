@@ -65,6 +65,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">24 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
+    <h3>A free voice that lives on the Pi, and fewer false wake-ups</h3>
+    <p>Jarvis's old voice came from OpenAI, which is switching it off on 6 January 2027 (<code>tts-1</code>). The new one is a free American male voice that runs entirely on the Raspberry Pi, with no account and no internet (<code>Piper</code>, voice <code>en_US-hfc_male-medium</code>). Short replies start in about 0.36 s, compared with about 1 s before. It reads some things oddly on its own, such as "rupee four fifty" for ₹450, so a small clean-up step rewrites prices, temperatures and times first. Replies now play through a wired speaker, because the Bluetooth one kept dropping its connection.</p>
+    <p>Jarvis had also been waking up to videos. Now two separate detectors must both hear "hey Jarvis" before it wakes: the ready-made one (<code>openWakeWord</code>) and one trained on the owner's voice. The voice check that follows is stricter too (similarity cut-off 0.40, up from 0.30), and it no longer learns from what it hears, because room noise sometimes scored high enough to be learned as the owner. On saved recordings, all 8 real wake-ups still worked and both video clips were rejected. Still open: only "hey Jarvis" is voice-checked, not the command after it, so a video playing during a conversation can still confuse it.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">23 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>The bathroom scale no longer needs a Bluetooth connection</h3>
