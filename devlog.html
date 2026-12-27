@@ -65,6 +65,64 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Jarvis hears on its own hardware, only listens to its owner, and can be interrupted</h3>
+    <p>Speech is now turned into text on the Raspberry Pi itself (NVIDIA's Parakeet model, <code>core/stt.py</code>) instead of a paid online service. On 78 recordings of the owner's own commands it got 30 exactly right, against 24 for the old service (<code>whisper-1</code>). Most of the misses were spoken from across the room with a fan on. On 18 clips of plain room noise it correctly wrote nothing every time; the old service invented words in 14. Every sentence is also checked against the owner's voiceprint, so a video playing nearby can't give commands. And talking over a reply now stops it: Jarvis compares what it hears with both the owner's voice and its own echo (<code>core/barge.py</code>). Tested with recordings so far, not yet in daily use.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>"What's this?", and one memory everywhere</h3>
+    <p>Hold something up, ask "what's this?", and Jarvis looks once through the camera and answers. That single picture goes to Claude, only when asked, and isn't kept (<code>tools/look.py</code>). Voice and Telegram now share one short memory, so a conversation can start by voice and continue by text.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Three ideas borrowed from the Iron Man and Spider-Man films</h3>
+    <p>Jarvis speaks a short brief when the owner gets out of bed: time, weather, sleep, first event and what is due. The camera decides the moment (upright for 45 seconds after a rest), and Jarvis only talks if it recognises the owner's face and nobody else is there. "Show me my loose ends" lists everything still open, down to decisions that never got an outcome. "What did I do last Friday?" replays a day from the logs. For the last two, the full list goes on the monitor while Jarvis says only the main points. None of it uses an AI call (<code>tools/recall.py</code>), so it costs nothing to run. The morning trigger has only been tested in simulation so far.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>A live view of everything Jarvis can do</h3>
+    <p>The FEAT panel has a LIVE button. It opens one scrolling strip with every feature exactly once: the tools, the timed jobs and the things that are always on. The one in the middle gets a large logo, with its details below: what it does, what to say, how often it was used, how often it worked, the last failure, usual reply time, cost, settings and recent uses (<code>/api/live</code>). The tool numbers come from Jarvis's own log, which goes back to April. Jobs and hand signals are counted from today.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>"Going out" now works even when it's misheard</h3>
+    <p>The owner said "going out" and the speech service (<code>whisper-1</code>) heard "WING OUT!". Jarvis switched off the light and nothing else, so the purifier kept running and nobody guarded the room. Phrases that sound like leaving now count as leaving. The light and purifier both go off, a device that doesn't answer gets a second try, and a text says what was done. Guarding also no longer switches a dim light on in a dark room.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Two new dashboard buttons: how the Pi is doing, and what's new</h3>
+    <p>PI shows the Raspberry Pi's temperature, memory, processor and power, with one-hour charts, and which part of Jarvis is using them (<code>/api/pi</code>, read straight from Linux with no extra package). It showed at once that the dashboard's own screen is the heaviest user, at about 22% of the processor. FEATURES lists what was added in the last two weeks and what is still to come, including what each item is waiting for.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span><span class="tag sec">Security</span></div>
+    <h3>Jarvis can see the room, and starts conversations itself</h3>
+    <p>Five times a day Jarvis opens a conversation out loud, and the answer needs no wake word. It stays quiet if the owner is out, has company, or the room is empty. The first answer is checked against the owner's voice, and if nobody answers it lets it go. The room camera decides when: it also prompts "lights off?" in bed, suggests a break after long phone use, offers to log a meal, and takes two hand signals for the lights.</p>
+    <p>Everything is recognised on the Raspberry Pi (<code>MediaPipe</code>, about a quarter of a second per full look), and pictures are never saved. "Camera off" stops the camera itself.</p>
+    <p>Saying "going out" now also arms a sentry. If someone appears, Jarvis asks them to say "hey Jarvis, I'm home". Without the owner's voice within 40 seconds, three photos go to the owner's Telegram. So far this has been tested in simulation, not yet with a real visitor.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span><span class="tag sec">Security</span></div>
+    <h3>The wall monitor no longer needs the password</h3>
+    <p>The dashboard's monitor used to open the page with the password inside the address, and an error page once showed it. It now gets a one-time key at start-up, swapped for a cookie that works only on that machine (<code>127.0.0.1</code>). The first version still showed a login box, because the browser held the cookie back after a redirect; that is fixed too. The buttons no longer cover the clock, and icons display properly.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
     <h3>The small changes, all in one place</h3>
