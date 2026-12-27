@@ -65,6 +65,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>The air purifier and the microphone stop going missing</h3>
+    <p>Jarvis kept saying the air purifier wasn't on the network when it was. On 24 December, 113 of its 144 checks (one every 10 minutes) failed that way. After a few quiet minutes, the Raspberry Pi and the purifier lost touch, while a laptop on the same Wi-Fi could still reach it. Why that happens isn't known yet. The cure is simple: Jarvis now says a tiny "hello" to the purifier every 20 seconds (<code>start_keepalive()</code> in <code>integrations/purifier.py</code>), and tries up to three times if one gets lost. In a 42-minute trial all 126 hellos were answered and all 4 checks worked. The first 2 checks after it went live worked too.</p>
+    <p>Unplugging the microphone used to leave Jarvis deaf for hours, because it waited forever for sound that never came. Now it gives up after 5 seconds of nothing and looks for the microphone again (<code>core/mic.py</code>). When the microphone was unplugged and put back on 25 December, Jarvis was listening again within about 5 seconds. The Pi also has a fixed home network address now, so it no longer moves around.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">24 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
     <h3>A free voice that lives on the Pi, and fewer false wake-ups</h3>
