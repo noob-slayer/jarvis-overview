@@ -67,6 +67,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Jarvis can be told what it misheard, and talked to at the press of a button</h3>
+    <p>Spoken lines in the dashboard's transcript now have thumbs too. A thumbs down means "you misheard me", and the right words can be typed or said again. The correction is used from the next sentence on: in a test, "set the attic to polite" switched Jarvis's personality before the correction and dimmed the lights after it (<code>core/heard.py</code>). The sound clips stay on the Raspberry Pi, and the corrected ones will help choose and train a speech recogniser that runs there, because the current one (OpenAI's <code>whisper-1</code>) can't be trained and closes in February.</p>
+    <p>The VOICE button on the monitor now starts a conversation without "hey Jarvis". The first sentence is checked against the owner's voice, with one second chance. In a test on recordings, all 15 of the owner's sentences spoken near the microphone passed, and none of 70 clips of computer-made voices did. From across the room with the fan on, 9 of 15 passed. Asked for the news, Jarvis now gives the 8 o'clock digest and sends its links to Telegram, and searches again only when asked for the latest.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Fuller spoken answers, news read aloud, and thumbs on the dashboard</h3>
     <p>Spoken replies were limited to about 35 words so that speech would start quickly, which made them much thinner than the same answer in Telegram. Real questions now get about 80 to 120 spoken words, while simple commands still get a few. Asked for the news, Jarvis reads the headlines out, two from each section, instead of saying a digest is ready. Every reply in the dashboard's transcript also has thumbs up and down buttons (<code>/api/feedback</code>), which feed the same quality checks as reactions in Telegram.</p>
   </div>
