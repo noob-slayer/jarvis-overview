@@ -66,6 +66,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span><span class="tag fix">Fix</span></div>
+    <h3>The small changes, all in one place</h3>
+    <p>Every small change now goes into one list (<code>CHANGELOG.md</code>). The ones from this week that had no entry here:</p>
+    <p><strong>Voice:</strong> a faint "hey Jarvis" now counts when the owner's own wake-word model and the voice check are both sure. On the first evening, 3 of 4 wake-ups needed that rule. "Bye bye bye" ends a conversation, and "Thanks for watching", which the speech recogniser tends to invent from noise, is ignored.</p>
+    <p><strong>Dashboard monitor:</strong> bigger and brighter text, a page that scrolls, a mouse pointer that hides after 3 seconds, a back button on every page opened over the dashboard, and an automatic reload after each update.</p>
+    <p><strong>Scale:</strong> a reading more than 12 kg away from the last one is not saved, because it is probably a bag or someone else.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Jarvis can be told what it misheard, and talked to at the press of a button</h3>
     <p>Spoken lines in the dashboard's transcript now have thumbs too. A thumbs down means "you misheard me", and the right words can be typed or said again. The correction is used from the next sentence on: in a test, "set the attic to polite" switched Jarvis's personality before the correction and dimmed the lights after it (<code>core/heard.py</code>). The sound clips stay on the Raspberry Pi, and the corrected ones will help choose and train a speech recogniser that runs there, because the current one (OpenAI's <code>whisper-1</code>) can't be trained and closes in February.</p>
