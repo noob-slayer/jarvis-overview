@@ -67,6 +67,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Fuller spoken answers, news read aloud, and thumbs on the dashboard</h3>
+    <p>Spoken replies were limited to about 35 words so that speech would start quickly, which made them much thinner than the same answer in Telegram. Real questions now get about 80 to 120 spoken words, while simple commands still get a few. Asked for the news, Jarvis reads the headlines out, two from each section, instead of saying a digest is ready. Every reply in the dashboard's transcript also has thumbs up and down buttons (<code>/api/feedback</code>), which feed the same quality checks as reactions in Telegram.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>The bathroom scale works again, and Jarvis says the result</h3>
+    <p>From 25 December, weigh-ins stopped being saved. The scale announces itself over Bluetooth with a maker's number, and Jarvis only listened for one (<code>0xFF38</code>). The scale had started using others (<code>0xFF35</code>, then <code>0xFF33</code>). Jarvis now recognises the scale by its name or its own hardware address, whatever that number is (<code>integrations/scale.py</code>). Five lost weigh-ins were recovered from the log. After each weigh-in Jarvis now also says the weight aloud, and how it compares with about a week earlier.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>The dashboard monitor no longer gets stuck on an error page</h3>
+    <p>After an update, the monitor showed "This site can't be reached". Opening the phone voice page on it had installed a small background script (a service worker) that broke the login page on the next reload. The script now leaves page loads alone, and the monitor's browser removes it at every start (<code>deploy/kiosk/hud_kiosk.sh</code>).</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>One scrollable list of everything said to Jarvis</h3>
     <p>The dashboard's transcript used to show only messages since the last restart. It now shows the whole history of typed and spoken conversations, labelled by where they came from, and loads older ones as you scroll up (<code>core/transcript.py</code>). From today, every "hey Jarvis" also appears with its scores: how well the voice matched its owner, and how sure each of the two wake-word detectors was. Spoken conversations are no longer copied to Telegram.</p>
   </div>
