@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>The dashboard now lives on its own monitor</h3>
+    <p>The Raspberry Pi now shows Jarvis's dashboard full screen on a monitor all day (<code>jarvis-hud.service</code>, Chromium in kiosk mode), and reopens it if the browser crashes. "Screen off" and "screen on" work by voice or Telegram without using any AI, and "good night" now switches the screen off along with the lights. Off means real standby, not a black picture, so it doesn't glow in a dark room (<code>wlopm</code>). It stays off until someone says "good morning" or "screen on" or asks to see something on it, even if Jarvis restarts during the night. Drawing the dashboard raises the Pi's processor use from about 8% to between 23% and 31%.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>The air purifier and the microphone stop going missing</h3>
     <p>Jarvis kept saying the air purifier wasn't on the network when it was. On 24 December, 113 of its 144 checks (one every 10 minutes) failed that way. After a few quiet minutes, the Raspberry Pi and the purifier lost touch, while a laptop on the same Wi-Fi could still reach it. Why that happens isn't known yet. The cure is simple: Jarvis now says a tiny "hello" to the purifier every 20 seconds (<code>start_keepalive()</code> in <code>integrations/purifier.py</code>), and tries up to three times if one gets lost. In a 42-minute trial all 126 hellos were answered and all 4 checks worked. The first 2 checks after it went live worked too.</p>
