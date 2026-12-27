@@ -67,6 +67,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">27 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>One scrollable list of everything said to Jarvis</h3>
+    <p>The dashboard's transcript used to show only messages since the last restart. It now shows the whole history of typed and spoken conversations, labelled by where they came from, and loads older ones as you scroll up (<code>core/transcript.py</code>). From today, every "hey Jarvis" also appears with its scores: how well the voice matched its owner, and how sure each of the two wake-word detectors was. Spoken conversations are no longer copied to Telegram.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">27 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>The dashboard now lives on its own monitor</h3>
     <p>The Raspberry Pi now shows Jarvis's dashboard full screen on a monitor all day (<code>jarvis-hud.service</code>, Chromium in kiosk mode), and reopens it if the browser crashes. "Screen off" and "screen on" work by voice or Telegram without using any AI, and "good night" now switches the screen off along with the lights. Off means real standby, not a black picture, so it doesn't glow in a dark room (<code>wlopm</code>). It stays off until someone says "good morning" or "screen on" or asks to see something on it, even if Jarvis restarts during the night. Drawing the dashboard raises the Pi's processor use from about 8% to between 23% and 31%.</p>
     <p>The monitor also has a camera button that opens a live view from the Pi's camera (15 pictures a second). The camera runs only while that view is open and stops about 3 seconds after it closes. The pictures stay in memory, and the view works only on that monitor, not over the Wi-Fi (<code>integrations/camera.py</code>).</p>
