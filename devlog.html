@@ -67,6 +67,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Study protocol: Jarvis notices when I stop studying</h3>
+    <p>I say "study protocol" and Jarvis asks what I'm studying, for how long, and whether it's on a screen or on paper. It sets the light to daylight and opens my timer site, pomo.site, on the wall display with the time already running. The room camera then checks that I stay at it. If I pick up the phone, leave the desk, look away or lie down for about 15 seconds, it says so out loud, and again every 30 seconds until I'm back. At the end it tells me how much of the time I was focused and adds a row to my study log.</p>
+    <p>It runs entirely on the Raspberry Pi, without an AI service, and keeps measurements such as head angle, never pictures (<code>core/watcher.py</code>, <code>tools/study_mode.py</code>). In 60 simulated hours of steady work it raised one false alarm. That is a simulation: the limits still have to be checked against me at my real desk. It also can't tell studying from watching videos on the same laptop.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>My own to-do spreadsheet now runs the daily checklist</h3>
     <p>I kept a daily table in Google Sheets, with habits down the side, dates across the top and Yes or No in each cell, while Jarvis kept a second list of its own. Now there is only mine. A new button on the wall display asks for a 4-digit PIN on an on-screen keypad, then shows the whole table with each day's score, and a click changes a cell. Adding, deleting or hiding a row in the spreadsheet changes the display and the morning Telegram message too. Changes made while Google can't be reached wait on the Raspberry Pi (<code>tools/todo_sheet.py</code>).</p>
     <p>Only I fill it in. Jarvis used to tick some habits itself, and comparing the two lists over 85 days showed it was often wrong: my watch calls push-ups at home "strength training" too, so Jarvis had ticked the gym on 11 of 27 days when I hadn't gone. Automatic ticks are gone, and nothing I say to Jarvis changes the sheet.</p>
