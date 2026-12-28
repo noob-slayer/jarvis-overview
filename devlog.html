@@ -67,6 +67,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>My own to-do spreadsheet now runs the daily checklist</h3>
+    <p>I kept a daily table in Google Sheets, with habits down the side, dates across the top and Yes or No in each cell, while Jarvis kept a second list of its own. Now there is only mine. A new button on the wall display asks for a 4-digit PIN on an on-screen keypad, then shows the whole table with each day's score, and a click changes a cell. Adding, deleting or hiding a row in the spreadsheet changes the display and the morning Telegram message too. Changes made while Google can't be reached wait on the Raspberry Pi (<code>tools/todo_sheet.py</code>).</p>
+    <p>Only I fill it in. Jarvis used to tick some habits itself, and comparing the two lists over 85 days showed it was often wrong: my watch calls push-ups at home "strength training" too, so Jarvis had ticked the gym on 11 of 27 days when I hadn't gone. Automatic ticks are gone, and nothing I say to Jarvis changes the sheet.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Five AI agents argued about what to automate next</h3>
     <p>Each agent thought in the style of a different tech founder, studied how Jarvis is really used, and pitched one idea. Four of the five pitched the same thing. After a round of criticism, three were built, and none of them needs an AI model to run. <b>Sunset</b>: the light fades to a dim candle colour before bedtime, moves earlier only when the watch shows sleep really began near the target, and switches itself off after ten evenings if nothing improved (<code>tools/sunset.py</code>). <b>Earned airtime</b>: a question that goes unanswered ten times in a row stops being asked, after a three-day warning (<code>tools/airtime.py</code>). <b>Vital signs</b>: Jarvis checks its own microphone, camera and other parts every five minutes, repairs what it can, and reports the rest at most once a day (<code>core/vitals.py</code>). Tested on simulated evenings and faults; the real evenings start tonight.</p>
   </div>
