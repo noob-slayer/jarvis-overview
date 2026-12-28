@@ -66,6 +66,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Starting a task is now a rocket launch</h3>
+    <p>Say "launch" and Jarvis picks the most important task on the list, then reads out a go/no-go check from real numbers: sleep, energy, food, calendar, room air and budget. A no-go is said out loud but never stops the launch. Then it counts down from ten with the light and an engine sound, a rocket climbs the monitor, and a clock counts up until "mission complete" ticks the task off (<code>tools/launch.py</code>). No AI model is involved, so a launch costs nothing. The weather, the task list and simple expenses ("850 rupees on groceries") are now answered the same way. Checked with 47 simulated steps; not yet tried in the room.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>Most of the running cost was repetition</h3>
     <p>Six days of usage showed that 58% of the main model's bill went on re-sending the same rules and tool descriptions. Each message got its own selection of tools, placed at the front, so the saved copy (the prompt cache) almost never matched: 66 selections in 98 conversations. Now the front never changes, and the tools a message needs are added after it (<code>defer_loading</code> plus <code>tool_addition</code>). On 24 real messages replayed, that was 26% cheaper. The cost figures now also include web search fees, which were missing.</p>
