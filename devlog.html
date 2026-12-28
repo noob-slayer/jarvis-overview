@@ -67,6 +67,20 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Most of the running cost was repetition</h3>
+    <p>Six days of usage showed that 58% of the main model's bill went on re-sending the same rules and tool descriptions. Each message got its own selection of tools, placed at the front, so the saved copy (the prompt cache) almost never matched: 66 selections in 98 conversations. Now the front never changes, and the tools a message needs are added after it (<code>defer_loading</code> plus <code>tool_addition</code>). On 24 real messages replayed, that was 26% cheaper. The cost figures now also include web search fees, which were missing.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>“Yes, delete it” now deletes it</h3>
+    <p>Jarvis asks before deleting, but only accepted the single word “yes”, and kept voice and Telegram answers apart. So a task survived three attempts to delete it. Any clear yes now works, in either place, once.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
     <h3>A code review found ten problems, all real</h3>
     <p>An automated review went through half of the last two weeks' changes. All ten of its findings held up; one had already been fixed that morning, and the other nine are fixed now. The important ones: a camera hiccup could swallow the alert Jarvis sends when somebody enters the room while the owner is out, and the spoken phrase "coming out" was close enough to "going out" to switch everything off (likeness score 0.84, while a real mishearing scored 0.82, so a list of sound-alikes replaced the score in <code>core/fast_path.py</code>). Saying "bye" now ends a conversation too. Checked with 32 simulated situations; the other half of the changes hasn't been reviewed yet.</p>
   </div>
