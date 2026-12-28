@@ -66,6 +66,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 
   <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>A code review found ten problems, all real</h3>
+    <p>An automated review went through half of the last two weeks' changes. All ten of its findings held up; one had already been fixed that morning, and the other nine are fixed now. The important ones: a camera hiccup could swallow the alert Jarvis sends when somebody enters the room while the owner is out, and the spoken phrase "coming out" was close enough to "going out" to switch everything off (likeness score 0.84, while a real mishearing scored 0.82, so a list of sound-alikes replaced the score in <code>core/fast_path.py</code>). Saying "bye" now ends a conversation too. Checked with 32 simulated situations; the other half of the changes hasn't been reviewed yet.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag fix">Fix</span></div>
+    <h3>Jarvis got stuck talking to itself</h3>
+    <p>The new feature that let the owner interrupt a spoken reply mistook Jarvis's own "Good morning, sir" for the owner. It stopped, heard itself as a command and answered, eight times in 45 seconds. The test before release had only 17 seconds of Jarvis's own voice in it, which was too little. Interrupting (<code>core/barge.py</code>) is switched off until it has been tested on much more.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>"Good night" and "good morning" cover the whole room</h3>
+    <p>"Good night" switches off the light, the monitor and the air purifier's display; "good morning" switches all three on, and at 8:00 it happens by itself (<code>tools/room.py</code>). Each device is checked afterwards and tried up to three times. The gradual wake-up light also stops as soon as anyone gives another light command; before, it switched a light back on within a minute of "lights off".</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Jarvis hears on its own hardware, only listens to its owner, and can be interrupted</h3>
     <p>Speech is now turned into text on the Raspberry Pi itself (NVIDIA's Parakeet model, <code>core/stt.py</code>) instead of a paid online service. On 78 recordings of the owner's own commands it got 30 exactly right, against 24 for the old service (<code>whisper-1</code>). Most of the misses were spoken from across the room with a fan on. On 18 clips of plain room noise it correctly wrote nothing every time; the old service invented words in 14. Every sentence is also checked against the owner's voiceprint, so a video playing nearby can't give commands. And talking over a reply now stops it: Jarvis compares what it hears with both the owner's voice and its own echo (<code>core/barge.py</code>). Tested with recordings so far, not yet in daily use.</p>
