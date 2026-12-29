@@ -65,6 +65,29 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
 <div class="log wrap">
 
   <div class="entry">
+    <div class="entry-date">29 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Swiping through photos in the air</h3>
+    <p>Google Photos and Gmail now open on the wall display, behind the same 4-digit PIN as the to-do sheet. An open hand moved left or right in front of the camera turns to the next or previous photo. These are the real Google sites in a window of their own, because Google no longer lets other apps read a whole photo library. Jarvis never receives the photos, the emails or the password: a small browser extension only clicks the page's own next and previous buttons (<code>integrations/google_view.py</code>). The window closes itself 3 minutes after I leave the desk.</p>
+    <p>The first version passed its simulated tests, then missed all five of my real swipes to the left. A real hand moves so fast that it blurs, and the camera loses it halfway. The rule was rebuilt from a recording of my hand positions: a swipe starts with an open hand, may vanish on the way, and a half-closed hand coming back doesn't count (<code>Swipes</code> in <code>core/watcher.py</code>). On that recording it now gets 10 of 10 right, and in the next two minutes of real use it turned the page 35 times. Slower swipes are still sometimes missed, and swiping in Gmail hasn't been tried for real yet.</p>
+    <p>Using a pointing finger as a mouse was tested too, and dropped: the camera found the hand in only 195 of 527 looks.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">29 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>“Are you having something, sir?”</h3>
+    <p>When the camera sees a cup, bottle or food at my mouth, or my hand going to it again and again, Jarvis asks if it should log it. I say what it is, or no. An older version waited for food to stay in view for 3 minutes, didn't know cups or bottles, and never asked once in 26,000 looks. The new one takes a second, closer look around the mouth (<code>vision/worker.py</code>). Soon after it went live it noticed a protein shake, asked, and logged 500 kcal. It asks at most once every 45 minutes; how often it asks wrongly over a whole day isn't known yet.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-date">29 Dec 2026</div>
+    <div class="entry-tags"><span class="tag new">New</span></div>
+    <h3>Two claps start a conversation</h3>
+    <p>Like in the Iron Man films: clap twice and Jarvis answers “Sir?”. It only counts when I'm alone at the desk and the camera sees my face up close, and my first sentence is still checked to be my voice. The first version was tuned on simulated claps, whose timing was wrong: real ones come 0.2 to 0.4 seconds apart, too fast for its rules. So it learned from 27 recordings of my own double claps and nothing else (<code>core/clap.py</code>). It then caught 20 of 20 normal pairs, and the first real one after that worked.</p>
+  </div>
+
+  <div class="entry">
     <div class="entry-date">28 Dec 2026</div>
     <div class="entry-tags"><span class="tag new">New</span></div>
     <h3>Study protocol: Jarvis notices when I stop studying</h3>
